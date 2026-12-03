@@ -8,7 +8,7 @@ if [[ $# != 1 ]] then
 else
 
 cdrdao read-cd --read-raw --datafile "${1}.bin" --device /dev/cdrom --driver generic-mmc-raw "${1}.toc" &&
-toc2cue -s -C "${1}.bin" "${1}.toc" "${1}.cue" &&
+toc2cue -s -C "${1}.bin2" "${1}.toc" "${1}.cue" &&
 chdman createcd -i "${1}.cue" -o "${1}.chd"
 
 fi
